@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>🍔GrilloPolis-menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+  <style>
+    .navbar {
+  background-color: #F4A466;
+  color: #754B2F;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.navbar nav a {
+  color:#754B2F;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.order-button:hover{
+  color:red;
+}
+.navbar nav a:hover{
+color:cadetblue;
+}
+    body{
+      background: #fbcca4;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 16px rgba(254, 202, 87, 0.3);
+    }
+   .category-slider {
+      -webkit-appearance: none; /* Remove default styling */
+      width: 100%;
+      height: 8px;
+      border-radius: 15px;
+      background: white; /* Light gray track */
+      outline: none;
+      border: 1px solid red;
+    }
+    /* WebKit Browsers (Chrome, Safari) */
+    .category-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; /* Remove default styling */
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ef4444; /* Red thumb */
+      cursor: pointer;
+    }
+
+
+    .cart-item {
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item:hover {
+            background: #fcfcf8;
+        }
+        
+        .error {
+            border-color: #ffffff !important;
+        }
+        
+        .error-message {
+            color: #fefefe;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+    .category-icon {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background-color:none;
+    }
+    .category-icon:hover {
+      transform: translateY(-5px);
+      color:none;
+    }
+    .category-icon.active {
+      color: #ef4444;
+      transform: scale(1.1) translateY(-5px);
+      background-color: none;
+    }
+    .menu-section {
+      margin: 0 auto;
+      display: none;
+      width: 1060px;
+      height:400px;
+      animation: fadeIn 0.5s ease-out;
+      
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .menu-section.active {
+      display: block;
+    }
+    .quantity-input {
+      width: 60px;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 4px;
+    }
+
+    .logo-text {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 30px;
+      color: brown;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+      cursor: pointer;
+    }
+
+    
+  </style>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body class="font-['Poppins'] bg-gray-50">
+  <!-- Header -->
+<header class="navbar" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background-color: #f49b56;">
+  
+  <!-- Logo Image + Text Together -->
+  <div class="logo-container" style="display: flex; align-items: center; gap: 8px;">
+  
+      <img src="product images/9425767.png" alt="My Logo" style="height:50px; width:auto;">
+  
+    <div class="logo-text">Grillopolis</div>
+  </div>
+
+  
+  <!-- Navigation Menu -->
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="services burger.html">Our Services</a>
+  <a href="menu.html">Menu</a>
+  <a href="ORDER.php">Order Here</a>
+</nav>
+
+
+  <!-- Cart Button inside Navbar -->
+  <button onclick="toggleCart()" class="relative ml-4 bg-white rounded-full p-2 shadow hover:shadow-md transition duration-300">
+    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+        d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9M17 13v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6">
+      </path>
+    </svg>
+    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center">
+      0
+    </span>
+  </button>
+</nav>
+
+  
+</header>
+
+  <!-- Main Content -->
+   
+    <div class="relative">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/58be0123-cb0c-4c5b-b244-c2d4f0f85a8e.png" alt="Delicious gourmet burger with melted cheese, crispy bacon, fresh lettuce and tomato on a toasted brioche bun, served with golden fries" class="w-full h-64 md:h-96 object-cover brightness-75">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-3xl md:text-5xl font-bold text-white mb-4">Build Your Perfect Burger</h1>
+                <p class="text-white text-lg md:text-xl max-w-2xl">Customize your burger and have it delivered right to your door</p>
+            </div>
+        </div>
+    </div>
+
+     <!-- Cart Sidebar -->
+        <div id="cart-sidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold text-gray-800">Your Cart</h2>
+                    <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be dynamically added here -->
+                </div>
+                
+                <div class="border-t pt-4">
+                    <div class="flex justify-between text-lg font-semibold mb-2">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-2">
+                        <span>Tax (18%)</span>
+                        <span id="cart-tax">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-4">
+                        <span>Delivery Fee</span>
+                        <span>₹100</span>
+                    </div>
+                    <div class="flex justify-between text-xl font-bold text-green-600">
+                        <span>Total</span>
+                        <span id="cart-total">₹100</span>
+                    </div>
+                </div>
+                <a href="ORDER.php" class="block text-center w-full bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-semibold mt-6 transition duration-300">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </div>
+
+       
+
+        <!-- Alert Container -->
+        <div id="alert-container" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-96 max-w-full"></div>
+ 
+
+        <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const cartItemsContainer = document.getElementById("cart-items");
+  const cartSubtotal = document.getElementById("cart-subtotal");
+  const cartTax = document.getElementById("cart-tax");
+  const cartTotal = document.getElementById("cart-total");
+  const cartCount = document.getElementById("cart-count");
+  const addToCartButtons = document.querySelectorAll(".add-to-cart");
+
+  let cart = [];
+
+  // --- LocalStorage Functions ---
+  function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function loadCart() {
+    const storedCart = localStorage.getItem("cart");
+    if (storedCart) {
+      cart = JSON.parse(storedCart);
+    }
+  }
+
+  // --- Toggle Cart Sidebar ---
+  window.toggleCart = function () {
+    const cartSidebar = document.getElementById("cart-sidebar");
+    cartSidebar.classList.toggle("translate-x-full");
+  };
+
+  // --- Checkout Placeholder ---
+  window.checkout = function () {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+    } else {
+      alert("Proceeding to checkout with " + cart.length + " items!");
+    }
+  };
+
+  // --- Add to Cart ---
+  addToCartButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const id = button.getAttribute("data-id");
+      const name = button.getAttribute("data-name");
+      const price = parseFloat(button.getAttribute("data-price"));
+      const qtyInput = button.parentElement.querySelector(".quantity-input");
+      const qty = parseInt(qtyInput?.value || "1", 10);
+
+      const existingItem = cart.find(item => item.id === id);
+      if (existingItem) {
+        existingItem.qty += qty;
+      } else {
+        cart.push({ id, name, price, qty });
+      }
+
+      updateCartUI();
+      showAlert(`${name} added to cart ✅`);
+    });
+  });
+
+  // --- Update Cart UI ---
+  function updateCartUI() {
+    if (!cartItemsContainer) return; // if no sidebar in this page
+    cartItemsContainer.innerHTML = "";
+
+    let subtotal = 0;
+    let itemCount = 0;
+
+    cart.forEach(item => {
+      const itemTotal = item.price * item.qty;
+      subtotal += itemTotal;
+      itemCount += item.qty;
+
+      const div = document.createElement("div");
+      div.className = "flex justify-between items-center bg-gray-100 p-3 rounded-lg";
+
+      div.innerHTML = `
+        <div>
+          <p class="font-semibold text-gray-800">${item.name}</p>
+          <p class="text-sm text-gray-600">₹${item.price.toFixed(2)} × ${item.qty}</p>
+        </div>
+        <div class="text-right">
+          <p class="font-bold text-gray-800">₹${itemTotal.toFixed(2)}</p>
+          <button class="text-red-500 text-sm mt-1 remove-item" data-id="${item.id}">Remove</button>
+        </div>
+      `;
+
+      cartItemsContainer.appendChild(div);
+    });
+
+    // --- Totals ---
+    const tax = subtotal * 0.18;
+    const delivery = cart.length > 0 ? 100 : 0;
+    const total = subtotal + tax + delivery;
+
+    if (cartSubtotal) cartSubtotal.textContent = `₹${subtotal.toFixed(2)}`;
+    if (cartTax) cartTax.textContent = `₹${tax.toFixed(2)}`;
+    if (cartTotal) cartTotal.textContent = `₹${total.toFixed(2)}`;
+    if (cartCount) cartCount.textContent = itemCount;
+
+    // --- Save Cart ---
+    saveCart();
+
+    // --- Remove Item Buttons ---
+    document.querySelectorAll(".remove-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-id");
+        cart = cart.filter(item => item.id !== id);
+        updateCartUI();
+      });
+    });
+  }
+
+  // --- Show Alert Message ---
+  function showAlert(message) {
+    const alertContainer = document.getElementById("alert-container");
+    if (!alertContainer) return;
+
+    const div = document.createElement("div");
+    div.className = "bg-green-500 text-white px-4 py-2 rounded shadow mb-2 animate-bounce";
+    div.textContent = message;
+    alertContainer.style.position = "fixed";
+    alertContainer.style.top = "20px";
+    alertContainer.style.right = "20px";
+
+    alertContainer.appendChild(div);
+    setTimeout(() => div.remove(), 2000);
+  }
+
+  // --- Initialize on Page Load ---
+  loadCart();
+  updateCartUI();
+});
+
+
+
+</script>
+
+  
+
+  <br>
+  <br>
+    <!-- Category Selection -->
+    <section class="mb-12">
+      <div class="flex justify-center mb-6 space-x-8 md:space-x-12">
+        <div class="category-icon active text-center" data-category="0">
+          <i class="fas fa-hamburger text-4xl mb-2"></i>
+          <p class="font-medium">Burgers</p>
+        </div>
+        <div class="category-icon text-center" data-category="1">
+          <i class="fas fa-utensils text-4xl mb-2"></i>
+          <p class="font-medium">Starters</p>
+        </div>
+        <div class="category-icon text-center" data-category="2">
+          <i class="fas fa-glass-whiskey text-4xl mb-2"></i>
+          <p class="font-medium">Beverages</p>
+        </div>
+        <div class="category-icon text-center" data-category="3">
+          <i class="fas fa-ice-cream text-4xl mb-2"></i>
+          <p class="font-medium">Desserts</p>
+        </div>
+      </div>
+      <div class="max-w-md mx-auto px-4">
+        <input type="range" min="0" max="3" value="0" step="1" class="category-slider" id="categorySlider">
+      </div>
+    </section>
+
+      <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const categoryIcons = document.querySelectorAll('.category-icon');
+      const slider = document.getElementById('categorySlider');
+      const sections = document.querySelectorAll('.menu-section');
+
+      function setActiveCategory(index) {
+        // Update active icon
+        categoryIcons.forEach((icon, i) => {
+          if (i === index) {
+            icon.classList.add('active');
+            icon.setAttribute('aria-pressed', 'true');
+          } else {
+            icon.classList.remove('active');
+            icon.setAttribute('aria-pressed', 'false');
+          }
+        });
+
+        // Update slider
+        slider.value = index;
+
+        // Show correct section
+        sections.forEach((section, i) => {
+          if (i === index) {
+            section.classList.add('active');
+          } else {
+            section.classList.remove('active');
+          }
+        });
+      }
+
+      // Click events
+      categoryIcons.forEach(icon => {
+        icon.addEventListener('click', () => {
+          const index = parseInt(icon.getAttribute('data-category'), 10);
+          setActiveCategory(index);
+        });
+        icon.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const index = parseInt(icon.getAttribute('data-category'), 10);
+            setActiveCategory(index);
+          }
+        });
+      });
+
+      // Slider events
+      slider.addEventListener('input', () => {
+        const index = parseInt(slider.value, 10);
+        setActiveCategory(index);
+      });
+
+      // Initialize
+      setActiveCategory(0);
+    });
+  </script>
+
+
+   
+
+    <!-- Menu Sections -->
+    <!-- Burgers Section -->
+    <section id="burgers-section" class="menu-section active">
+  <h2 class="text-3xl font-bold mb-8 text-gray-800">Burger Selection</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+    <!-- Item 1 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 overflow-hidden flex items-center justify-center bg-white">
+        <img src="https://media.istockphoto.com/id/520410807/photo/cheeseburger.jpg?s=612x612&w=0&k=20&c=fG_OrCzR5HkJGI8RXBk76NwxxTasMb1qpTVlEM0oyg4=" data-category="0" alt="Classic Cheeseburger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Classic Cheeseburger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹120</span>
+        </div>
+        <p class="text-gray-600 mb-4">Juicy beef patty, cheddar cheese, lettuce, tomato & house sauce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="1">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="1" data-name="Classic Cheeseburger" data-price="120">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 overflow-hidden flex items-center justify-center bg-white">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgqs-4RFI_rIXqqpoc1zICLxMJ1uFhNhVOxfFirnc719L1dAtg-Z_zrwHGVQRe2XvFyFQ&usqp=CAU" data-category="0" alt="Bacon BBQ Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Bacon BBQ Burger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹150</span>
+        </div>
+        <p class="text-gray-600 mb-4">Smoky BBQ sauce, crispy bacon, cheddar, onions, lettuce & brioche bun.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="2">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="2" data-name="Bacon BBQ Burger" data-price="150">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 overflow-hidden flex items-center justify-center bg-white">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf8QA7VMf2U2pGmrSUOCtzrjVbfSJ_UWNCTQ&s" data-category="0" alt="Veggie Delight" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Veggie Delight</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹100</span>
+        </div>
+        <p class="text-gray-600 mb-4">Crispy veggie patty, cheese, tomato, cucumber, lettuce & mayo.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="3">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="3" data-name="Veggie Delight" data-price="100">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 4 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 overflow-hidden flex items-center justify-center bg-white">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKrMoUe6t3-qCpxXuC6aOnRA2Jc9gEqWoXVQ&s" data-category="0" alt="Double Patty Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Double Patty Burger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹180</span>
+        </div>
+        <p class="text-gray-600 mb-4">Two juicy patties, double cheddar cheese, onions & lettuce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="4">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="4" data-name="Double Patty Burger" data-price="180">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 5 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="https://img.freepik.com/premium-photo/cheese-burger-with-onion-tomato-lettuce-bacon-white-background_499484-1161.jpg" data-category="0" alt="Spicy Chicken Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Spicy Chicken Burger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹140</span>
+        </div>
+        <p class="text-gray-600 mb-4">Crispy fried chicken fillet, spicy mayo, pickles & lettuce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="5">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="5" data-name="Spicy Chicken Burger" data-price="140">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 6 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="product images/download.jpeg" data-category="0" alt="Mushroom Swiss Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Mushroom Swiss</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹160</span>
+        </div>
+        <p class="text-gray-600 mb-4">Beef patty, sautéed mushrooms, Swiss cheese & garlic sauce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="6">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="6" data-name="Mushroom Swiss" data-price="160">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 7 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="product images/p18.jpg" data-category="0" alt="Paneer Tikka Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Paneer Tikka Burger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹130</span>
+        </div>
+        <p class="text-gray-600 mb-4">Grilled paneer tikka cubes, mint mayo & veggies in a soft bun.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="7">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="7" data-name="Paneer Tikka Burger" data-price="130">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 8 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="product images/p.jpeg" data-category="0" alt="Hawaiian Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Hawaiian Burger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹170</span>
+        </div>
+        <p class="text-gray-600 mb-4">Grilled pineapple slice, chicken patty, cheese & BBQ sauce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="8">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="8" data-name="Hawaiian Burger" data-price="170">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 9 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="product images/po.jpeg" data-category="0" alt="Fish Fillet Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Fish Fillet Burger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹150</span>
+        </div>
+        <p class="text-gray-600 mb-4">Crispy fried fish fillet, cheese slice, tartar sauce & lettuce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="9">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="9" data-name="Fish Fillet Burger" data-price="150">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 10 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="product images/pl.jpeg" data-category="0" alt="Mexican Jalapeño Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Mexican Jalapeño</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹160</span>
+        </div>
+        <p class="text-gray-600 mb-4">Spicy jalapeños, salsa sauce, cheese & crispy chicken patty.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="10">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="10" data-name="Mexican Jalapeño" data-price="160">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 11 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="product images/plk.jpeg" data-category="0" alt="Cheese Overload Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">Cheese Overload</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹190</span>
+        </div>
+        <p class="text-gray-600 mb-4">Loaded with triple layers of melted cheese, beef patty & sauce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="11">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="11" data-name="Cheese Overload" data-price="190">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Item 12 -->
+    <div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+      <div class="relative h-48 flex items-center justify-center bg-white">
+        <img src="product images/poi.jpeg" data-category="0" alt="King Size Burger" class="h-full object-contain" />
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-xl font-bold text-gray-800">King Size Burger</h3>
+          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹220</span>
+        </div>
+        <p class="text-gray-600 mb-4">Massive triple patty burger with cheese, lettuce & secret sauce.</p>
+        <div class="flex items-center mb-4">
+          <span class="mr-2">Qty:</span>
+          <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="12">
+        </div>
+        <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold transition"
+                data-id="12" data-name="King Size Burger" data-price="220">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- Starters Section -->
+    <section id="starters-section" class="menu-section">
+      <h2 class="text-3xl font-bold mb-8 text-gray-800">Starters & Sides</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+<!-- Item 1 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://thumbs.dreamstime.com/b/grilled-paneer-tikka-skewers-feature-cubes-paneer-cheese-marinated-charred-to-crispy-texture-accompanied-colorful-bell-391522327.jpg" data-category="1" alt="Paneer Tikka served with green chutney" class="w-full h-full object-cover bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Paneer Tikka</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹220</span>
+    </div>
+    <p class="text-gray-600 mb-4">Juicy marinated paneer cubes roasted with spices, served with mint chutney.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="101">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="101" 
+            data-name="Paneer Tikka" 
+            data-price="220">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 2 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://thumbs.dreamstime.com/b/delicious-spring-rolls-filled-fresh-vegetables-white-background-four-lettuce-cucumber-carrot-pepper-335998805.jpg" data-category="1" alt="Crispy Veg Spring Rolls" class="w-full h-full object-cover bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Veg Spring Rolls</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹150</span>
+    </div>
+    <p class="text-gray-600 mb-4">Golden fried spring rolls stuffed with mixed vegetables, served with chili sauce.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="102">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="102" 
+            data-name="Veg Spring Rolls" 
+            data-price="150">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 3 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREcF2MROpaSrN0Jo9YoaJcgIOyLxLlT8DMkA&s" data-category="1" alt="Crispy Honey Chilli Potato" class="w-full h-full object-cover bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Honey Chilli Potato</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹180</span>
+    </div>
+    <p class="text-gray-600 mb-4">Crispy fried potato tossed in tangy honey-chilli sauce.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="103">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="103" 
+            data-name="Honey Chilli Potato" 
+            data-price="180">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 4 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTomiZbN2nsCmgIoY62eqOtg2z4f73x7EoSGA&s" data-category="1" alt="Spicy Chicken Wings" class="w-full h-full object-cover bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Chicken Wings</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹250</span>
+    </div>
+    <p class="text-gray-600 mb-4">Spicy, juicy chicken wings tossed in hot sauce with herbs.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="104">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="104" 
+            data-name="Chicken Wings" 
+            data-price="250">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 5 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/58oia61564916529.jpg" data-category="1" alt="Cheese Balls" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Cheese Balls</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹180</span>
+    </div>
+    <p class="text-gray-600 mb-4">Crispy outside, cheesy delight inside.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="105">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="105" 
+            data-name="Cheese Balls" 
+            data-price="180">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 6 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg" data-category="1" alt="French Fries" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">French Fries</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹120</span>
+    </div>
+    <p class="text-gray-600 mb-4">Crispy golden fries with a hint of salt.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="106">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="106" 
+            data-name="French Fries" 
+            data-price="120">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 7 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/xr0n4r1576788363.jpg" data-category="1" alt="Chilli Paneer" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Chilli Paneer</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹210</span>
+    </div>
+    <p class="text-gray-600 mb-4">Spicy Indo-Chinese starter with paneer cubes.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="107">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="107" 
+            data-name="Chilli Paneer" 
+            data-price="210">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 8 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/uuyrrx1487327597.jpg" data-category="1" alt="Tandoori Chicken" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Tandoori Chicken</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹250</span>
+    </div>
+    <p class="text-gray-600 mb-4">Smoky and spicy tandoori roasted chicken.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="108">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="108" 
+            data-name="Tandoori Chicken" 
+            data-price="250">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 9 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/urzj1d1587670726.jpg" data-category="1" alt="Crispy Corn" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Crispy Corn</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹160</span>
+    </div>
+    <p class="text-gray-600 mb-4">Deep fried crispy corn tossed in spices.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="109">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="109" 
+            data-name="Crispy Corn" 
+            data-price="160">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 10 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/1550441882.jpg" data-category="1" alt="Chicken Nuggets" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Chicken Nuggets</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹190</span>
+    </div>
+    <p class="text-gray-600 mb-4">Crispy fried chicken nuggets with dip.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="110">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="110" 
+            data-name="Chicken Nuggets" 
+            data-price="190">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 11 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/xqvyqr1511638875.jpg" data-category="1" alt="Fish Fingers" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Fish Fingers</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹230</span>
+    </div>
+    <p class="text-gray-600 mb-4">Golden fried fish fingers with tartar sauce.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="111">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="111" 
+            data-name="Fish Fingers" 
+            data-price="230">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<!-- Item 12 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="https://www.themealdb.com/images/media/meals/2dsltq1560461468.jpg" data-category="1" alt="Veg Manchurian" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Veg Manchurian</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹200</span>
+    </div>
+    <p class="text-gray-600 mb-4">Crispy vegetable balls in spicy Manchurian sauce.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="112">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="112" 
+            data-name="Veg Manchurian" 
+            data-price="200">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+  
+
+   
+
+  </div>
+</section>
+
+
+    <!-- Beverages Section -->
+    <section id="beverages-section" class="menu-section">
+      <h2 class="text-3xl font-bold mb-8 text-gray-800">Refreshing Beverages</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+       <!-- Item 1 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/p6.png" alt="Cold Coffee" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Cold Coffee</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹120</span>
+    </div>
+    <p class="text-gray-600 mb-4">Chilled creamy coffee topped with ice.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="201">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="201" 
+            data-name="Cold Coffee" 
+            data-price="120">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 2 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/li.jpeg" alt="Lemonade" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Lemonade</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹80</span>
+    </div>
+    <p class="text-gray-600 mb-4">Refreshing lemon drink served chilled.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="202">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="202" 
+            data-name="Lemonade" 
+            data-price="80">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 3 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b1.jpeg" alt="Mojito" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Mojito</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹150</span>
+    </div>
+    <p class="text-gray-600 mb-4">Mint, lemon & soda – a classic refresher.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="203">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="203" 
+            data-name="Mojito" 
+            data-price="150">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 4 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b2.jpeg" alt="Milkshake" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Strawberry Milkshake</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹130</span>
+    </div>
+    <p class="text-gray-600 mb-4">Thick creamy shake with fresh strawberries.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="204">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="204" 
+            data-name="Strawberry Milkshake" 
+            data-price="130">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 5 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b4'.jpeg" alt="Orange Juice" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Orange Juice</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹90</span>
+    </div>
+    <p class="text-gray-600 mb-4">Freshly squeezed orange juice.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="205">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="205" 
+            data-name="Orange Juice" 
+            data-price="90">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 6 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b6.jpeg" alt="Iced Tea" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Iced Tea</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹100</span>
+    </div>
+    <p class="text-gray-600 mb-4">Chilled tea with lemon and ice cubes.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="206">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="206" 
+            data-name="Iced Tea" 
+            data-price="100">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 7 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b7.jpeg" alt="Hot Coffee" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Hot Coffee</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹80</span>
+    </div>
+    <p class="text-gray-600 mb-4">Classic hot brewed coffee.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="207">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="207" 
+            data-name="Hot Coffee" 
+            data-price="80">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 8 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b8.jpeg" alt="Peach Iced Tea" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Peach Iced Tea</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹120</span>
+    </div>
+    <p class="text-gray-600 mb-4">Refreshing peach flavored iced tea.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="208">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="208" 
+            data-name="Peach Iced Tea" 
+            data-price="120">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 9 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b9.jpeg" alt="Green Smoothie" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Green Smoothie</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹140</span>
+    </div>
+    <p class="text-gray-600 mb-4">Healthy spinach and fruit smoothie.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="209">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="209" 
+            data-name="Green Smoothie" 
+            data-price="140">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 10 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b10.jpeg" alt="Hot Chocolate" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Hot Chocolate</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹160</span>
+    </div>
+    <p class="text-gray-600 mb-4">Rich and creamy hot chocolate.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="210">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="210" 
+            data-name="Hot Chocolate" 
+            data-price="160">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 11 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/p8.png" alt="Frappuccino" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Frappuccino</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹170</span>
+    </div>
+    <p class="text-gray-600 mb-4">Iced blended coffee with whipped cream.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="211">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="211" 
+            data-name="Frappuccino" 
+            data-price="170">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Item 12 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/b12.jpeg" alt="Virgin Mojito" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Virgin Mojito</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹150</span>
+    </div>
+    <p class="text-gray-600 mb-4">Classic mojito without alcohol.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="212">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="212" 
+            data-name="Virgin Mojito" 
+            data-price="150">Add to Cart</button>
+  </div>
+</div>
+
+        <!-- More beverage items (Items 3-10) -->
+      </div>
+    </section>
+
+    <!-- Desserts Section -->
+    <section id="desserts-section" class="menu-section">
+      <h2 class="text-3xl font-bold mb-8 text-gray-800">Sweet Desserts</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+    <!-- Dessert 1 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d1.jpeg" alt="Vanilla Ice Cream" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Vanilla Ice Cream</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹120</span>
+    </div>
+    <p class="text-gray-600 mb-4">Classic creamy vanilla ice cream scoop.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="301">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full font-bold" 
+            data-id="301" 
+            data-name="Vanilla Ice Cream" 
+            data-price="120">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 2 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d2.jpeg" alt="Chocolate Cupcake" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Chocolate Cupcake</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹90</span>
+    </div>
+    <p class="text-gray-600 mb-4">Soft cupcake with rich chocolate frosting.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="302">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="302" 
+            data-name="Chocolate Cupcake" 
+            data-price="90">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 3 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d3.jpeg" alt="Strawberry Cheesecake" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Strawberry Cheesecake</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹180</span>
+    </div>
+    <p class="text-gray-600 mb-4">Creamy cheesecake topped with strawberry syrup.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="303">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="303" 
+            data-name="Strawberry Cheesecake" 
+            data-price="180">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 4 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d4.jpeg" alt="Glazed Donut" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Glazed Donut</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹70</span>
+    </div>
+    <p class="text-gray-600 mb-4">Soft donut with sugar glaze coating.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="304">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="304" 
+            data-name="Glazed Donut" 
+            data-price="70">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 5 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d5.jpeg" alt="Apple Pie" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Apple Pie</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹150</span>
+    </div>
+    <p class="text-gray-600 mb-4">Warm apple pie with crispy crust.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="305">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="305" 
+            data-name="Apple Pie" 
+            data-price="150">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 6 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d6.jpeg" alt="Chocolate Sundae" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Chocolate Sundae</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹160</span>
+    </div>
+    <p class="text-gray-600 mb-4">Chilled sundae topped with chocolate syrup.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="306">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="306" 
+            data-name="Chocolate Sundae" 
+            data-price="160">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 7 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d7.jpeg" alt="Chocolate Brownie" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Chocolate Brownie</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹140</span>
+    </div>
+    <p class="text-gray-600 mb-4">Rich and fudgy chocolate brownie slice.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="307">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="307" 
+            data-name="Chocolate Brownie" 
+            data-price="140">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 8 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d8.jpeg" alt="Gulab Jamun" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Gulab Jamun</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹100</span>
+    </div>
+    <p class="text-gray-600 mb-4">Soft fried dumplings soaked in sugar syrup.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="308">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="308" 
+            data-name="Gulab Jamun" 
+            data-price="100">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 9 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d9.jpeg" alt="Rasgulla" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Rasgulla</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹110</span>
+    </div>
+    <p class="text-gray-600 mb-4">Spongy sweet balls made of cottage cheese.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="309">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="309" 
+            data-name="Rasgulla" 
+            data-price="110">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 10 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d10.jpeg" alt="Pastry" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Chocolate Pastry</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹130</span>
+    </div>
+    <p class="text-gray-600 mb-4">Moist pastry with chocolate layers.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="310">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="310" 
+            data-name="Chocolate Pastry" 
+            data-price="130">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 11 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d11.jpeg" alt="Waffle" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Waffle</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹170</span>
+    </div>
+    <p class="text-gray-600 mb-4">Crispy golden waffle with toppings.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="311">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="311" 
+            data-name="Waffle" 
+            data-price="170">Add to Cart</button>
+  </div>
+</div>
+
+<!-- Dessert 12 -->
+<div class="bg-white rounded-xl overflow-hidden custom-shadow hover:shadow-lg transition duration-300">
+  <div class="relative h-48 overflow-hidden">
+    <img src="product images/d12.jpeg" alt="Kulfi" class="w-full h-full object-contain bg-white" />
+  </div>
+  <div class="p-6">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="text-xl font-bold text-gray-800">Kulfi</h3>
+      <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">₹90</span>
+    </div>
+    <p class="text-gray-600 mb-4">Traditional Indian frozen dairy dessert.</p>
+    <div class="flex items-center mb-4">
+      <span class="mr-2">Qty:</span>
+      <input type="number" min="1" max="10" value="1" class="quantity-input" data-id="312">
+    </div>
+    <button class="add-to-cart w-full bg-red-600 text-white py-2 px-4 rounded-full" 
+            data-id="312" 
+            data-name="Kulfi" 
+            data-price="90">Add to Cart</button>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+  </main>
+
+
+</body>
+</html>

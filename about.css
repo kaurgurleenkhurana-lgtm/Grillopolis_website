@@ -1,0 +1,79 @@
+
+        :root {
+            --pastel-red: #FFB3B3;
+            --pastel-yellow: #FFF8B3;
+            --pastel-orange: #FFD8B3;
+            --deep-red: #E63946;
+            --mustard: #FFD166;
+            --burnt-orange: #F4A261;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--pastel-yellow), var(--pastel-orange));
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            border-left: 4px solid var(--pastel-orange);
+        }
+        
+        .timeline-item:nth-child(even) {
+            border-left: 4px solid var(--pastel-red);
+        }
+        
+        .team-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .values-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--pastel-yellow), white);
+        }
+        
+        .values-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .animate-in {
+            animation: fadeIn 0.8s ease-in forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .menu-highlight {
+            background: linear-gradient(135deg, var(--pastel-orange), var(--pastel-yellow));
+            border-radius: 12px;
+            padding: 2px 8px;
+        }
+        
+        .cursive {
+            font-family: 'Caveat', cursive;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    

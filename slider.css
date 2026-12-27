@@ -1,0 +1,78 @@
+/* Full wrapper */
+.slider-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 50px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible; /* ✅ Allow nav buttons outside */
+}
+
+/* Viewport that hides overflow */
+.slider-viewport {
+  overflow: hidden;
+  width: 80%;
+}
+
+/* Sliding container */
+.slider-container {
+  display: flex;
+  gap: 10px;
+  transition: transform 0.5s ease;
+}
+
+/* Each product */
+.product {
+  flex: 0 0 calc(25% - 15px);  /* ✅ 4 products per view */
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  height: 490px;
+  width:250px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.product:hover{
+color:white;
+background-color:#FF9D2E;
+}
+.product img {
+  width: 100%;
+  height: 30%;
+  border-radius: 6px;
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 36px;
+  font-weight: bolder;
+  color:orange;
+  z-index: 1000;
+  user-select: none;
+  background: none;         /* ✅ No background */
+  border: none;             /* ✅ No border */
+  padding: 0;               /* ✅ No padding */
+  margin: 0;                /* ✅ No margin */
+  outline: none;            /* ✅ No focus outline */
+  cursor: pointer;          /* ✅ Show pointer on hover */
+  appearance: none;         /* ✅ Remove default button style */
+}
+
+/* Optional: Remove hover effect if any */
+.nav-button:hover {
+  background: none;         /* ✅ Prevent background on hover */
+  color: rgb(214, 171, 70);              /* ✅ Keep same color on hover */
+  box-shadow: none;         /* ✅ Prevent shadows */
+}
+
+
+.nav-button.left {
+  left: -5px; /* ✅ outside to the left */
+}
+
+.nav-button.right {
+  right: -40px; /* ✅ outside to the right */
+}

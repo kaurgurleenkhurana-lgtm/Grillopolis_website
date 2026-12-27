@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>🍔Grillopolis | Burger Restaurant Website Project</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="slider.css">
+   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="responsive.css?v=3">
+    
+
+<meta name="description"
+content="Explore Grillopolis, a student-created restaurant website featuring delicious burgers, starters, beverages and desserts with online ordering.">
+
+<meta name="keywords"
+content="Grillopolis, burger restaurant website, food ordering website, burger menu, restaurant website project">
+
+<meta name="robots" content="index, follow">
+</head>
+
+<body style="background-color:#FFF8EB;">
+
+<!-- Header -->
+<header class="navbar">
+  
+  <!-- Logo Image + Text Together -->
+  <div class="logo-container">
+  
+      <img src="product images/9425767.png" alt="Grillopolis Logo">
+  
+    <div class="logo-text">Grillopolis</div>
+  </div>
+
+  
+  <!-- Navigation Menu -->
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="services burger.html">Our Services</a>
+  <a href="menu.html">Menu</a>
+  <a href="ORDER.php">Order Here</a>
+</nav>
+
+  
+</header>
+
+
+  <!-- Slider -->
+  <div class="slideshow-container">
+
+  <!-- Full-width images with number and caption text -->
+  <div class="mySlides fade">
+    <img src="images/gdp.jpg"  style="width:100%" height="500 px">
+  </div>
+  <div class="mySlides fade">
+    <img src="images/v40.jpg"  style="width:100%" height="500 px">
+  </div>
+  <div class="mySlides fade">
+    <img src="images/v38.jpg"  style="width:100%" height="500 px">
+  </div>
+  <div class="mySlides fade">
+    <img src="images/b37.jpg"  style="width:100%" height="500 px">
+  </div>
+  <div class="mySlides fade">
+    <img src="product images/main 5.jpg"  style="width:100%" height="500 px">
+  </div>
+  <div class="mySlides fade">
+    <img src="images/mean.png"  style="width:100%" height="500 px">
+  </div>
+
+  
+  </div>
+
+<!-- The dots/circles -->
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+  <span class="dot" onclick="currentSlide(6)"></span>
+</div>
+<a href="about.html">
+<img src="images/main page.png" width="100%">
+</a>
+<img src="product images/main 1.png" width="1500px">
+<br>
+<br>
+<br>
+<br>
+  <!-- Menu Section -->
+   <section id="h2">
+    <div class="h2">
+    <h2>🔥OUR POPULAR ITEMS FROM OUR MENU🔥</h2>
+   </div>
+  </section>
+    
+   <script>
+document.addEventListener("DOMContentLoaded", () => {
+  let cart = [];
+
+  // --- Load Cart from localStorage ---
+  function loadCart() {
+    const storedCart = localStorage.getItem("cart");
+    if (storedCart) {
+      cart = JSON.parse(storedCart);
+    }
+  }
+
+  // --- Save Cart to localStorage ---
+  function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  // --- Add to Cart ---
+  function addToCart(id, name, price, qty = 1) {
+    const existingItem = cart.find(item => item.id === id);
+    if (existingItem) {
+      existingItem.qty += qty;
+    } else {
+      cart.push({ id, name, price: parseFloat(price), qty });
+    }
+    saveCart();
+    showAlert(`${name} added to cart ✅`);
+  }
+
+  // --- Popup Message (Toast) ---
+  function showAlert(message) {
+    let alertContainer = document.getElementById("alert-container");
+
+    // if no container exists, create one
+    if (!alertContainer) {
+      alertContainer = document.createElement("div");
+      alertContainer.id = "alert-container";
+      alertContainer.style.position = "fixed";
+      alertContainer.style.top = "20px";
+      alertContainer.style.right = "20px";
+      alertContainer.style.zIndex = "9999";
+      document.body.appendChild(alertContainer);
+    }
+
+    const div = document.createElement("div");
+    div.style.background = "#16a34a"; // green
+    div.style.color = "white";
+    div.style.padding = "10px 15px";
+    div.style.marginTop = "8px";
+    div.style.borderRadius = "8px";
+    div.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
+    div.style.fontFamily = "Arial, sans-serif";
+    div.style.fontSize = "14px";
+    div.style.opacity = "0";
+    div.style.transition = "opacity 0.3s ease-in-out";
+
+    div.textContent = message;
+
+    alertContainer.appendChild(div);
+
+    // fade in
+    setTimeout(() => div.style.opacity = "1", 50);
+    // fade out and remove
+    setTimeout(() => {
+      div.style.opacity = "0";
+      setTimeout(() => div.remove(), 300);
+    }, 2000);
+  }
+
+  // --- Setup Add to Cart buttons ---
+  document.querySelectorAll(".add-to-cart").forEach(button => {
+    button.addEventListener("click", () => {
+      const id = button.getAttribute("data-id");
+      const name = button.getAttribute("data-name");
+      const price = button.getAttribute("data-price");
+      const qtyInput = button.parentElement.querySelector(".quantity-input");
+      const qty = parseInt(qtyInput?.value || "1", 10);
+
+      addToCart(id, name, price, qty);
+    });
+  });
+
+  // --- Initialize ---
+  loadCart();
+});
+</script>
+
+
+     <div class="slider-wrapper">
+  <button class="nav-button left" onclick="moveSlide(-1)">&#10094;</button>
+
+  <div class="slider-viewport">
+    <div class="slider-container" id="sliderContainer">
+      <!-- Products -->
+     <div class="product">
+  <img src="product images/p1.png"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC CHESSE BURGER</h3><br>
+  <p>A juicy beef patty topped with a slice of melted cheese, served on a toasted sesame seed bun.</p><br>
+  <p>₹150</p><br>
+  <button class="add-to-cart" data-id="1" data-name="Classic Cheeseburger" data-price="150">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p2.png"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">DOUBLE CHESSE BURGER</h3><br>
+  <p>A juicy chessest patty topped with a slice of melted cheese, served on a toasted bun.</p><br>
+  <p>₹170</p><br>
+  <button class="add-to-cart" data-id="2" data-name="Double Cheeseburger" data-price="170">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p3.png"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">THE CRISPY BURGER</h3><br>
+  <p>A juicy patato patty topped with letus, beans sauces, served on a toasted sesame seed bun and the flavour of sauces.</p><br>
+  <p>₹130</p><br>
+  <button class="add-to-cart" data-id="3" data-name="The Crispy Burger" data-price="130">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p4.png"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC VEG BURGER</h3><br>
+  <p>A juicy beef patty topped with a slice of melted cheese, served on a toasted sesame bun.</p><br>
+  <p>₹145</p><br>
+  <button class="add-to-cart" data-id="4" data-name="Classic Veg Burger" data-price="145">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p5.png"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC CHICKEN BURGER</h3><br>
+  <p>A juicy chicken patty topped with a slice of melted cheese, served on a toasted bun.</p><br>
+  <p>₹185</p><br>
+  <button class="add-to-cart" data-id="5" data-name="Classic Chicken Burger" data-price="185">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p6.png"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">THE ICED HAZELNUT COFFEE</h3><br>
+  <p>Our signature blend, chilled and served over ice, perfect for a refreshing of your day.</p><br>
+  <p>₹110</p><br>
+  <button class="add-to-cart" data-id="6" data-name="Iced Hazelnut Coffee" data-price="110">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p7.png"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC FRENCH FRIES BURGER</h3><br>
+  <p>A french fries patty topped with a slice of melted cheese, served on a toasted with brown bun.</p><br>
+  <p>₹150</p><br>
+  <button class="add-to-cart" data-id="7" data-name="Classic French Fries Burger" data-price="150">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/910.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC VEG WHOPPER</h3><br>
+  <p>A signature flame-grilled burger featuring a 1/4 pound potato patty, tomato, pickles and ketchup.</p><br>
+  <p>₹200</p><br>
+  <button class="add-to-cart" data-id="8" data-name="Classic Veg Whopper" data-price="200">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p10.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC CHICKEN WHOOPER</h3><br>
+  <p>A signature flame-grilled burger featuring a 1/4 pound chicken patty, tomato, pickles and ketchup.</p><br>
+  <p>₹250</p><br>
+  <button class="add-to-cart" data-id="9" data-name="Classic Chicken Whopper" data-price="250">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p14.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">THE CHOCO CHIP PIE</h3><br>
+  <p>A classic chocolate flavour pie that sound to be very flavourful to your mouth and also bring sweetness to your life.</p><br>
+  <p>₹120</p><br>
+  <button class="add-to-cart" data-id="10" data-name="Choco Chip Pie" data-price="120">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p15.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC VANILLA PIE</h3><br>
+  <p>A classic vanilla flavour pie that sound to be very flavourful to your mouth and also bring sweetness to your life.</p><br>
+  <p>₹120</p><br>
+  <button class="add-to-cart" data-id="11" data-name="Classic Vanilla Pie" data-price="120">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/P17.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">THE VANILLA & CHOCOLATE MUFFIN</h3><br>
+  <p>A classic vanilla & chocolate flavour pie that sound to be very flavourful to your mouth.</p><br>
+  <p>₹150</p><br>
+  <button class="add-to-cart" data-id="12" data-name="Vanilla & Chocolate Muffin" data-price="150">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/P16.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">THE CLASSIC MOCHA FRAPPE</h3><br>
+  <p>Our signature blend, chilled and served over ice, perfect for a refreshing of your day.</p><br>
+  <p>₹135</p><br>
+  <button class="add-to-cart" data-id="13" data-name="Classic Mocha Frappe" data-price="135">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p12.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC VEG MEAL</h3><br>
+  <p>A classic veg meal that contains the fully loaded veg burger, peri-peri french fries and one large coke.</p><br>
+  <p>₹300</p><br>
+  <button class="add-to-cart" data-id="14" data-name="Classic Veg Meal" data-price="300">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p13.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CLASSIC NON-VEG MEAL</h3><br>
+  <p>A classic non-veg meal that contains the fully loaded chicken burger, french fries and one coke.</p><br>
+  <p>₹350</p><br>
+  <button class="add-to-cart" data-id="15" data-name="Classic Non-Veg Meal" data-price="350">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p13.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">VEG MAKHANI BURGER</h3><br>
+  <p>A classic veg burger with a little bit taste of paneer makhani style.</p><br>
+  <p>₹350</p><br>
+  <button class="add-to-cart" data-id="16" data-name="Veg Makhani Burger" data-price="350">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p18.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">VEG MAKHANI BURGER</h3><br>
+  <p>A classic veg burger with a little bit taste of paneer makhani style.</p><br>
+  <p>₹100</p><br>
+  <button class="add-to-cart" data-id="17" data-name="Veg Makhani Burger Small" data-price="100">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p19.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CRUNCHY VEG TACO</h3><br>
+  <p>A classic crunchy veg taco filled with lots of flavours and also with the creamyness of sauces.</p><br>
+  <p>₹90</p><br>
+  <button class="add-to-cart" data-id="18" data-name="Crunchy Veg Taco" data-price="90">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="product images/p20.jpg"><br>
+  <hr style="color: #FA5305; width:50px"><br>
+  <h3 style="color: #FA5305;">CRUNCHY NON-VEG TACO</h3><br>
+  <p>A classic crunchy non-veg taco filled with lots of flavours and also with the creamyness of sauces.</p><br>
+  <p>₹110</p><br>
+  <button class="add-to-cart" data-id="19" data-name="Crunchy Non-Veg Taco" data-price="110">Add to Cart</button>
+</div>
+
+      <!-- Add more if needed -->
+    </div>
+  </div>
+
+  <button class="nav-button right" onclick="moveSlide(1)">&#10095;</button>
+</div>
+
+
+<script src="script.js"></script>
+            
+</div>
+
+<script src="slider.js"></script>
+        </section>
+      <!-- Add more items -->
+    </div>
+  </section>
+  
+  <!-- Order Now -->
+  <section id="order" class="order-section">
+    <h2>Ready to Taste?</h2>
+    <a href="menu.html" class="order-button">Order Now</a>
+  </section>
+
+  
+
+  <!-- Footer -->
+ <!-- Footer Section with Map -->
+<footer class="footer-map">
+  <div class="footer-wrapper">
+
+    <!-- Left: Contact Info -->
+    <div class="footer-info">
+      <p><span class="icon">📞</span><strong> PHONE</strong><br> +91 98765 43210</p>
+      <p><span class="icon">📍</span><strong> LOCATION</strong><br> Ludhiana, Punjab, India</p>
+      <p><span class="icon">🗓️</span><strong> SCHEDULE</strong><br>
+        Monday - Friday:- 9:00 am - 10:00 pm<br>
+        Saturday:- 9:00 am - 12:00 pm<br>
+        Sunday:- Closed
+      </p>
+      <div class="footer-social-icons">
+        <a href="https://www.facebook.com/whataburger/"><img src="images/facebook.png" alt="Facebook"></a>
+        <a href="https://www.instagram.com/whataburger/"><img src="images/insta.png" alt="Instagram"></a>
+        <a href="https://x.com/Whataburger?ref_src=twsrc%5Egoogle%7Ctwcamp%5Eserp%7Ctwgr%5Eauthor"><img src="images/twitter.png" alt="Twitter"></a>
+        <a href="https://www.linkedin.com/company/whataburger"><img src="images/link.png" alt="LinkedIn"></a>
+        <a href="https://www.youtube.com/@WhataburgerLife"><img src="product images/youtube.png" alt="youtube"></a>
+      </div>
+    </div>
+
+    <!-- Right: Embedded Google Map -->
+    <div class="footer-map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27486.240697091193!2d75.8371937!3d30.9009657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a833f189bb7a9%3A0x1d4ed33c92b94b6f!2sLudhiana%2C%20Punjab!5e0!3m2!1sen!2sin!4v1691164971180!5m2!1sen!2sin"
+        width="100%" height="100%" style="border:0;" allowfullscreen="">
+      </iframe>
+    </div>
+  </div>
+</footer>
+<footer style="background-color: #E49149; color: white; padding: 15px 0; font-size: 18px; text-align: center;">
+<div class="footer-bottom">
+    <p>&copy; 2025 GRILLOPOLIS. All rights are reserved.</p>
+  </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
