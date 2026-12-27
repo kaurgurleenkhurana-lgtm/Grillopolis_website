@@ -1,2 +1,2 @@
 # Grillopolis_website
-it is a burger based cafe website in which the customer can order online and enjoy their meal and also save their order id for the future reference
+Grillopolis is a responsive restaurant website project featuring an interactive menu, food categories, online ordering system, order form, and receipt generation. Developed using HTML, CSS, JavaScript, PHP, and MySQL as a BCA academic project.
